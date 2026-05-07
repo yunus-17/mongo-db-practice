@@ -1,0 +1,198 @@
+--------------------------Day 1 of mongo db commands------------------------------
+
+learned how t create a collection and how to insert data and to find data
+shop> db.mkr.insertOne({name:"woodland",price:500,guarentee:"2 years"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69fb036c2e33b4cff6abc114')
+}
+shop> db.mkr.insertOne({name:"Skybags",price:300,guarentee:"2 years"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69fb037d2e33b4cff6abc115')
+}
+shop> db.mkr.insertOne({name:"Skybags",price:300,guarentee:"2 years"
+| ,details:{complimentary:"cover willl be provided"}})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69fb03ce2e33b4cff6abc116')
+}
+shop> db.mkf.findOne()
+null
+shop> db.mkr.findOne()
+{
+  _id: ObjectId('69fb036c2e33b4cff6abc114'),
+  name: 'woodland',
+  price: 500,
+  guarentee: '2 years'
+}
+shop> db.mkr.find()
+[
+  {
+    _id: ObjectId('69fb036c2e33b4cff6abc114'),
+    name: 'woodland',
+    price: 500,
+    guarentee: '2 years'
+  },
+  {
+    _id: ObjectId('69fb037d2e33b4cff6abc115'),
+    name: 'Skybags',
+    price: 300,
+    guarentee: '2 years'
+  },
+  {
+    _id: ObjectId('69fb03ce2e33b4cff6abc116'),
+    name: 'Skybags',
+    price: 300,
+    guarentee: '2 years',
+    details: { complimentary: 'cover willl be provided' }
+  }
+]
+shop> db.mkr.find({price:300})
+[
+  {
+    _id: ObjectId('69fb037d2e33b4cff6abc115'),
+    name: 'Skybags',
+    price: 300,
+    guarentee: '2 years'
+  },
+  {
+    _id: ObjectId('69fb03ce2e33b4cff6abc116'),
+    name: 'Skybags',
+    price: 300,
+    guarentee: '2 years',
+    details: { complimentary: 'cover willl be provided' }
+  }
+]
+shop> db.mkr.find({price:300},(name:1,_id:0})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:29)
+
+> 1 | db.mkr.find({price:300},(name:1,_id:0})
+    |                              ^
+  2 |
+
+shop> db.mkr.find({price:300},{name:1,_id:0})
+[ { name: 'Skybags' }, { name: 'Skybags' } ]
+shop> db.find()
+TypeError: db.find is not a function
+shop> db.mkr.fing()
+TypeError: db.mkr.fing is not a function
+shop> db.mkr.find()
+[
+  {
+    _id: ObjectId('69fb036c2e33b4cff6abc114'),
+    name: 'woodland',
+    price: 500,
+    guarentee: '2 years'
+  },
+  {
+    _id: ObjectId('69fb037d2e33b4cff6abc115'),
+    name: 'Skybags',
+    price: 300,
+    guarentee: '2 years'
+  },
+  {
+    _id: ObjectId('69fb03ce2e33b4cff6abc116'),
+    name: 'Skybags',
+    price: 300,
+    guarentee: '2 years',
+    details: { complimentary: 'cover willl be provided' }
+  }
+]
+shop> db.mkr.drop()
+true
+shop> db.mkr.find()
+
+shop> show dbs
+admin   40.00 KiB
+config  96.00 KiB
+local   40.00 KiB
+shop> use shop
+already on db shop
+shop> use admin
+switched to db admin
+admin> show dbs
+admin   40.00 KiB
+config  96.00 KiB
+local   40.00 KiB
+admin> use shop
+switched to db shop
+shop> show collections
+
+shop> db.mkr.insetOne({name:"yunus"})
+TypeError: db.mkr.insetOne is not a function
+shop> db.mkr.insertOne({name:"yunus"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69fb05bc2e33b4cff6abc117')
+}
+shop> show collections
+mkr
+shop> db.mkr.inserOne({name:"puma",price:800,warranty:"1 year",details:{color:"red",size:42}})
+TypeError: db.mkr.inserOne is not a function
+shop> db.mkr.insertOne({name:"puma",price:800,warranty:"1 year",details:{color:"red",size:42}})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69fb063c2e33b4cff6abc118')
+}
+shop> db.mkr.findOne({price>400})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:21)
+
+> 1 | db.mkr.findOne({price>400})
+    |                      ^
+  2 |
+
+shop> db.mkr.findOne({price:>400})
+Uncaught:
+SyntaxError: Unexpected token (1:22)
+
+> 1 | db.mkr.findOne({price:>400})
+    |                       ^
+  2 |
+
+shop> db.mkr.findOne({price:400})
+null
+shop> db.mkr.findOne({price:800})
+{
+  _id: ObjectId('69fb063c2e33b4cff6abc118'),
+  name: 'puma',
+  price: 800,
+  warranty: '1 year',
+  details: { color: 'red', size: 42 }
+}
+shop> db.mkr.findOne({price:{$gt: 400})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:32)
+
+> 1 | db.mkr.findOne({price:{$gt: 400})
+    |                                 ^
+  2 |
+
+shop> db.mkr.findOne({price:{$gt: 400})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:32)
+
+> 1 | db.mkr.findOne({price:{$gt: 400})
+    |                                 ^
+  2 |
+
+shop> db.mkr.findOne({price:{$gt: 400}})
+{
+  _id: ObjectId('69fb063c2e33b4cff6abc118'),
+  name: 'puma',
+  price: 800,
+  warranty: '1 year',
+  details: { color: 'red', size: 42 }
+}
+shop> use test
+switched to db test
+test> show dbs
+admin   40.00 KiB
+config  96.00 KiB
+local   40.00 KiB
+shop    72.00 KiB
+test> use office
+switched to db office
+office>
